@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Firebase Auth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>My App</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <% if (user) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item-logout"><a href="/logout">Logout (<%= user.email %>)</a></li>
+                <% } else { %>
+                    <li class="nav-item-login"><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to Express Firebase Auth</h1>
+        <p>This is a simple authentication system using Express.js and Firebase.</p>
+        
+        <% if (user) { %>
+            <div class="alert alert-success">
+                <p>You are logged in as: <strong><%= user.email %></strong></p>
+                <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info">
+                <p>Please log in to access protected pages.</p>
+                <a href="/login" class="btn btn-primary">Go to Login</a>
+            </div>
+        <% } %>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Express Firebase Auth. All rights reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="/js/firebase-config.js"></script>
+</body>
+</html>

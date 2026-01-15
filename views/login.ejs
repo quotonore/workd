@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Express Firebase Auth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>My App</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <% if (user) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item-logout"><a href="/logout">Logout (<%= user.email %>)</a></li>
+                <% } else { %>
+                    <li class="nav-item-login"><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="login-container">
+            <h2>Login</h2>
+            
+            <% if (error) { %>
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> <%= error %>
+                </div>
+            <% } %>
+
+            <!-- Traditional Login Form -->
+            <form method="POST" action="/login" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <!-- Google Sign-In Button -->
+            <button type="button" class="btn btn-google btn-block" onclick="signInWithGoogle()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"></circle>
+                </svg>
+                Sign in with Google
+            </button>
+
+            <p class="form-footer">
+                Don't have an account? <a href="/">Create one here</a>
+            </p>
+
+            <div class="demo-credentials">
+                <h4>Demo Credentials:</h4>
+                <p><strong>Email:</strong> demo@example.com</p>
+                <p><strong>Password:</strong> password123</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Express Firebase Auth. All rights reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="/js/firebase-config.js"></script>
+</body>
+</html>

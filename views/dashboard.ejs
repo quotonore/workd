@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Express Firebase Auth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>My App</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <% if (user) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item-logout"><a href="/logout">Logout (<%= user.email %>)</a></li>
+                <% } else { %>
+                    <li class="nav-item-login"><a href="/login">Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Dashboard</h1>
+        
+        <div class="alert alert-success">
+            <h3>Welcome, <%= user.name %>!</h3>
+            <p>This is a protected page. You can only see this if you are logged in.</p>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="card">
+                <h3>User Information</h3>
+                <% if (user.photoURL) { %>
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <img src="<%= user.photoURL %>" alt="Profile" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid #3498db;">
+                    </div>
+                <% } %>
+                <p><strong>Email:</strong> <%= user.email %></p>
+                <p><strong>Name:</strong> <%= user.name %></p>
+                <% if (user.provider) { %>
+                    <p><strong>Login Method:</strong> <span style="text-transform: capitalize;"><%= user.provider %></span></p>
+                <% } %>
+            </div>
+
+            <div class="card">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Back to Home</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Express Firebase Auth. All rights reserved.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="/js/firebase-config.js"></script>
+</body>
+</html>
